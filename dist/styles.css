@@ -15,7 +15,8 @@
 
 [data-theme="dark"] {
   --background: #11130f;
-  --background-image: none;
+  --background-image: linear-gradient(rgba(17, 19, 15, 0.72), rgba(17, 19, 15, 0.72)),
+    url("./dark-mode-background.jpeg");
   --text: #eceee7;
   --muted: #a1a69a;
   --faint: rgba(236, 238, 231, 0.15);

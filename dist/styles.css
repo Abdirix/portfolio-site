@@ -1,7 +1,7 @@
 :root {
   --background: #f3f2ed;
   --background-image: linear-gradient(rgba(243, 242, 237, 0.78), rgba(243, 242, 237, 0.78)),
-    url("./light-mode-background.jpeg");
+    url("./light-mode-background.png");
   --text: #1b1d18;
   --muted: #62665d;
   --faint: rgba(27, 29, 24, 0.16);

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f3f2ed" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#11130f" media="(prefers-color-scheme: dark)" />
+
+    <title>Abdirix — low-level software</title>
+    <meta
+      name="description"
+      content="Abdirix builds low-level software and distributed systems, with a focus on systems software, computer architecture, and performance."
+    />
+    <meta name="author" content="Abdirix" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://abdirix-portfolio.newskunk16384.chatgpt.site/" />
+
+    <meta property="og:title" content="Abdirix — low-level software" />
+    <meta
+      property="og:description"
+      content="Low-level software, distributed systems, and selected engineering work."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://abdirix-portfolio.newskunk16384.chatgpt.site/" />
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+
+    <script>
+      (() => {
+        const savedTheme = localStorage.getItem("theme");
+        const preferredTheme = matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+
+        document.documentElement.dataset.theme = savedTheme || preferredTheme;
+      })();
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Abdirix",
+        "url": "https://abdirix-portfolio.newskunk16384.chatgpt.site/",
+        "jobTitle": "Computer engineering student and low-level software developer",
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "University of Minnesota"
+        },
+        "knowsAbout": [
+          "Low-level software",
+          "Distributed systems",
+          "Computer architecture",
+          "Performance engineering"
+        ],
+        "sameAs": ["https://github.com/Abdirix"]
+      }
+    </script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="wordmark" href="#top" aria-label="Abdirix, back to top">
+          <span aria-hidden="true">~/</span>abdirix
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="#work">work</a>
+          <a href="https://github.com/Abdirix" target="_blank" rel="noreferrer">github</a>
+          <button class="theme-toggle" id="theme-toggle" type="button">
+            <span class="theme-label">theme</span>
+            <span class="theme-mark" aria-hidden="true"></span>
+          </button>
+        </nav>
+      </header>
+
+      <main id="main-content">
+        <section class="intro" id="top" aria-labelledby="intro-heading">
+          <p class="eyebrow">Computer engineering · systems software</p>
+          <h1 id="intro-heading">I build performance-focused systems from silicon to software.</h1>
+
+          <div class="intro-copy">
+            <p>
+              I'm a Computer Engineering student at the
+              <a href="https://twin-cities.umn.edu" target="_blank" rel="noreferrer">University of Minnesota</a>
+              interested in low-level software, distributed systems, computer architecture, and performance.
+            </p>
+            <p>
+              Previously, I developed firmware at
+              <a href="https://www.entrust.com" target="_blank" rel="noreferrer">Entrust</a>
+              and conducted research on resource management in distributed edge systems.
+            </p>
+          </div>
+        </section>
+
+        <section class="work" id="work" aria-labelledby="work-heading">
+          <div class="section-heading">
+            <h2 id="work-heading">Selected work</h2>
+            <p>Things I've been building and studying.</p>
+          </div>
+
+          <ul class="project-list">
+            <li>
+              <a class="project-link" href="https://github.com/Abdirix/Bootstrap_GPT" target="_blank" rel="noreferrer">
+                <span class="project-title">Bootstrap GPT</span>
+                <span class="project-description">A C tool for generating bootable GPT/UEFI disk images with ESP and data partitions.</span>
+                <span class="project-meta">C · UEFI · storage</span>
+              </a>
+            </li>
+            <li>
+              <a class="project-link" href="https://github.com/Abdirix/shard" target="_blank" rel="noreferrer">
+                <span class="project-title">Shard</span>
+                <span class="project-description">A coordinator and worker runtime for distributing GGUF inference across machines over authenticated TCP.</span>
+                <span class="project-meta">C++20 · mTLS · llama.cpp</span>
+              </a>
+            </li>
+            <li>
+              <a class="project-link" href="https://github.com/Abdirix/sentinel" target="_blank" rel="noreferrer">
+                <span class="project-title">Sentinel</span>
+                <span class="project-description">A Verilator-simulated Ethernet data path with an AXI4-Stream MAC-swapping echo pipeline.</span>
+                <span class="project-meta">C++ · SystemVerilog · Verilator</span>
+              </a>
+            </li>
+            <li>
+              <a class="project-link" href="https://github.com/Abdirix/Jingle" target="_blank" rel="noreferrer">
+                <span class="project-title">Jingle</span>
+                <span class="project-description">A high-availability Raspberry Pi and K3s extension of an IoT-informed edge autoscaler.</span>
+                <span class="project-meta">Python · Kubernetes · edge computing</span>
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <section class="contact" aria-labelledby="contact-heading">
+          <p class="eyebrow">Start a conversation</p>
+          <h2 id="contact-heading">Interested in hard technical problems and ambitious systems.</h2>
+          <p>
+            Find the latest work, experiments, and source code on
+            <a href="https://github.com/Abdirix" target="_blank" rel="noreferrer">GitHub</a>.
+          </p>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Designed and built by Abdirix.</p>
+        <p>© <span id="year">2026</span></p>
+      </footer>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

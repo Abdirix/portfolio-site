@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://abdirix-portfolio.newskunk16384.chatgpt.site/sitemap.xml

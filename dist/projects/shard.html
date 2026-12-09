@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f3f2ed" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#11130f" media="(prefers-color-scheme: dark)" />
+
+    <title>Shard — Abdirix</title>
+    <meta
+      name="description"
+      content="Shard is a distributed GGUF inference runtime that pipelines model layers across machines over authenticated TCP."
+    />
+    <meta name="author" content="Abdirix" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://abdirix-portfolio.newskunk16384.chatgpt.site/projects/shard.html" />
+
+    <meta property="og:title" content="Shard — distributed GGUF inference" />
+    <meta
+      property="og:description"
+      content="A coordinator and worker runtime for distributing GGUF inference across machines over authenticated TCP."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://abdirix-portfolio.newskunk16384.chatgpt.site/projects/shard.html" />
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../styles.css" />
+
+    <script>
+      (() => {
+        const savedTheme = localStorage.getItem("theme");
+        document.documentElement.dataset.theme = savedTheme || "light";
+      })();
+    </script>
+  </head>
+
+  <body class="project-page">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="wordmark" href="../index.html" aria-label="Abdirix, back to home">
+          <span aria-hidden="true">~/</span>abdirix
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="../index.html#work">projects</a>
+          <a href="https://github.com/Abdirix" target="_blank" rel="noreferrer">github</a>
+          <button class="theme-toggle" id="theme-toggle" type="button">
+            <span class="theme-label">theme</span>
+            <span class="theme-mark" aria-hidden="true"></span>
+          </button>
+        </nav>
+      </header>
+
+      <main id="main-content">
+        <article class="project">
+          <header class="project-header">
+            <div class="project-heading">
+              <p class="project-kicker">Distributed systems · C++20</p>
+              <h1>Shard</h1>
+              <p class="project-lede">
+                A distributed inference runtime that pipelines one GGUF model across several machines over
+                authenticated TCP.
+              </p>
+            </div>
+
+            <div class="project-side">
+              <ul class="project-tags" aria-label="Technologies">
+                <li>C++20</li>
+                <li>llama.cpp</li>
+                <li>mTLS</li>
+                <li>GGUF</li>
+              </ul>
+              <div class="project-actions">
+                <a href="https://github.com/Abdirix/shard" target="_blank" rel="noreferrer">View source ↗</a>
+              </div>
+              <dl class="project-facts">
+                <dt>Role</dt>
+                <dd>Coordinator + workers</dd>
+                <dt>Transport</dt>
+                <dd>Framed binary protocol, mTLS</dd>
+                <dt>Models</dt>
+                <dd>Llama-family GGUF</dd>
+                <dt>Execution</dt>
+                <dd>Layer pipelining, optional CUDA</dd>
+              </dl>
+            </div>
+          </header>
+
+          <div class="project-grid">
+            <section class="project-section" aria-labelledby="what-heading">
+              <h2 id="what-heading">What it is</h2>
+              <p>
+                A coordinator places requests on workers that load a GGUF model through llama.cpp. Each worker owns a
+                layer range and passes activations over the network.
+              </p>
+            </section>
+
+            <section class="project-section" aria-labelledby="challenges-heading">
+              <h2 id="challenges-heading">Challenges</h2>
+              <ul class="challenge-list">
+                <li><strong>Exact output.</strong> Splitting a model must produce the same tokens as running it whole.</li>
+                <li><strong>Mid-generation failure.</strong> Standby replicas and KV checkpoints recover a lost stage without duplicate output.</li>
+                <li><strong>Coordinator failure.</strong> Sessions are journaled so a restart or standby can resume interrupted work.</li>
+                <li><strong>Uneven machines.</strong> Placement balances advertised capacity, model limits, and queue depth.</li>
+              </ul>
+            </section>
+
+            <section class="project-section" aria-labelledby="goals-heading">
+              <h2 id="goals-heading">Goals</h2>
+              <ol class="goal-list">
+                <li>Make layer pipelining the only execution path.</li>
+                <li>Recover stage and coordinator failures automatically.</li>
+                <li>Keep KV cache and layer weights local to each stage.</li>
+                <li>Validate repeatably on multiple physical hosts.</li>
+              </ol>
+            </section>
+          </div>
+
+          <nav class="project-pager" aria-label="Project navigation">
+            <a href="../index.html#work">← All projects</a>
+            <a href="./bootstrap-gpt.html">Next: Bootstrap GPT →</a>
+          </nav>
+        </article>
+      </main>
+    </div>
+
+    <script src="../script.js"></script>
+  </body>
+</html>

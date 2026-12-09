@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f3f2ed" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#11130f" media="(prefers-color-scheme: dark)" />
+
+    <title>Bootstrap GPT — Abdirix</title>
+    <meta
+      name="description"
+      content="Bootstrap GPT is a C tool for generating bootable GPT/UEFI disk images with a FAT32 ESP and a data partition."
+    />
+    <meta name="author" content="Abdirix" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://abdirix-portfolio.newskunk16384.chatgpt.site/projects/bootstrap-gpt.html" />
+
+    <meta property="og:title" content="Bootstrap GPT — bootable GPT disk images" />
+    <meta
+      property="og:description"
+      content="A C tool for generating bootable GPT/UEFI disk images with a FAT32 ESP and a data partition."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://abdirix-portfolio.newskunk16384.chatgpt.site/projects/bootstrap-gpt.html" />
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../styles.css" />
+
+    <script>
+      (() => {
+        const savedTheme = localStorage.getItem("theme");
+        document.documentElement.dataset.theme = savedTheme || "light";
+      })();
+    </script>
+  </head>
+
+  <body class="project-page">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="wordmark" href="../index.html" aria-label="Abdirix, back to home">
+          <span aria-hidden="true">~/</span>abdirix
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="../index.html#work">projects</a>
+          <a href="https://github.com/Abdirix" target="_blank" rel="noreferrer">github</a>
+          <button class="theme-toggle" id="theme-toggle" type="button">
+            <span class="theme-label">theme</span>
+            <span class="theme-mark" aria-hidden="true"></span>
+          </button>
+        </nav>
+      </header>
+
+      <main id="main-content">
+        <article class="project">
+          <header class="project-header">
+            <div class="project-heading">
+              <p class="project-kicker">Systems tooling · C</p>
+              <h1>Bootstrap GPT</h1>
+              <p class="project-lede">
+                A C tool that writes a bootable GPT disk image with a FAT32 ESP and a data partition.
+              </p>
+            </div>
+
+            <div class="project-side">
+              <ul class="project-tags" aria-label="Technologies">
+                <li>C11</li>
+                <li>GPT</li>
+                <li>UEFI</li>
+                <li>FAT32</li>
+              </ul>
+              <div class="project-actions">
+                <a href="https://github.com/Abdirix/Bootstrap_GPT" target="_blank" rel="noreferrer">View source ↗</a>
+              </div>
+              <dl class="project-facts">
+                <dt>Language</dt>
+                <dd>C11, no dependencies</dd>
+                <dt>Output</dt>
+                <dd>Raw GPT disk image</dd>
+                <dt>Filesystem</dt>
+                <dd>FAT32 ESP + data partition</dd>
+                <dt>Boot</dt>
+                <dd>UEFI via OVMF</dd>
+              </dl>
+            </div>
+          </header>
+
+          <div class="project-grid">
+            <section class="project-section" aria-labelledby="what-heading">
+              <h2 id="what-heading">What it is</h2>
+              <p>
+                One command writes the protective MBR, primary and backup GPT tables, a FAT32 ESP, and a data partition.
+                A supplied bootloader goes at <code>\EFI\BOOT</code> so the image boots under OVMF or real hardware.
+              </p>
+            </section>
+
+            <section class="project-section" aria-labelledby="challenges-heading">
+              <h2 id="challenges-heading">Challenges</h2>
+              <ul class="challenge-list">
+                <li><strong>Consistent metadata.</strong> The MBR, both GPT headers, both partition arrays, and CRC32 checksums must agree.</li>
+                <li><strong>FAT32 by hand.</strong> The ESP needs a valid BPB, FATs, FSInfo, root directory, and matching cluster chains.</li>
+                <li><strong>Bootloader placement.</strong> <code>BOOTX64.EFI</code> must land in the right clusters with a correct directory entry.</li>
+                <li><strong>UEFI-only boot.</strong> Without OVMF, QEMU hangs; firmware and pflash setup must be exact.</li>
+              </ul>
+            </section>
+
+            <section class="project-section" aria-labelledby="goals-heading">
+              <h2 id="goals-heading">Goals</h2>
+              <ol class="goal-list">
+                <li>Validate images automatically, including checksums and structures.</li>
+                <li>Add QEMU/OVMF boot tests to the build.</li>
+                <li>Support configurable layouts and ARM64 boot paths.</li>
+                <li>Keep the tool dependency-free and single-file.</li>
+              </ol>
+            </section>
+          </div>
+
+          <nav class="project-pager" aria-label="Project navigation">
+            <a href="./shard.html">← Shard</a>
+            <a href="./jingle.html">Next: Jingle →</a>
+          </nav>
+        </article>
+      </main>
+    </div>
+
+    <script src="../script.js"></script>
+  </body>
+</html>

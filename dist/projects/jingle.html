@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f3f2ed" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#11130f" media="(prefers-color-scheme: dark)" />
+
+    <title>Jingle — Abdirix</title>
+    <meta
+      name="description"
+      content="Jingle is a topology-agnostic port of the Jingle edge autoscaler to a Raspberry Pi K3s cluster."
+    />
+    <meta name="author" content="Abdirix" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://abdirix-portfolio.newskunk16384.chatgpt.site/projects/jingle.html" />
+
+    <meta property="og:title" content="Jingle — edge autoscaling on Raspberry Pi" />
+    <meta
+      property="og:description"
+      content="A topology-agnostic Raspberry Pi and K3s extension of an IoT-informed edge autoscaler."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://abdirix-portfolio.newskunk16384.chatgpt.site/projects/jingle.html" />
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../styles.css" />
+
+    <script>
+      (() => {
+        const savedTheme = localStorage.getItem("theme");
+        document.documentElement.dataset.theme = savedTheme || "light";
+      })();
+    </script>
+  </head>
+
+  <body class="project-page">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="wordmark" href="../index.html" aria-label="Abdirix, back to home">
+          <span aria-hidden="true">~/</span>abdirix
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="../index.html#work">projects</a>
+          <a href="https://github.com/Abdirix" target="_blank" rel="noreferrer">github</a>
+          <button class="theme-toggle" id="theme-toggle" type="button">
+            <span class="theme-label">theme</span>
+            <span class="theme-mark" aria-hidden="true"></span>
+          </button>
+        </nav>
+      </header>
+
+      <main id="main-content">
+        <article class="project">
+          <header class="project-header">
+            <div class="project-heading">
+              <p class="project-kicker">Edge computing · Kubernetes</p>
+              <h1>Jingle</h1>
+              <p class="project-lede">
+                A topology-agnostic port of the Jingle edge autoscaler to a Raspberry Pi K3s cluster.
+              </p>
+            </div>
+
+            <div class="project-side">
+              <ul class="project-tags" aria-label="Technologies">
+                <li>Python</li>
+                <li>K3s</li>
+                <li>Raspberry Pi</li>
+                <li>MQTT</li>
+              </ul>
+              <div class="project-actions">
+                <a href="https://github.com/Abdirix/Jingle" target="_blank" rel="noreferrer">View source ↗</a>
+              </div>
+              <dl class="project-facts">
+                <dt>Cluster</dt>
+                <dd>Raspberry Pi 4 / K3s</dd>
+                <dt>Policies</dt>
+                <dd>Single- and multi-SLO Jingle</dd>
+                <dt>Inputs</dt>
+                <dd>MQTT, gRPC, Prometheus</dd>
+                <dt>Target</dt>
+                <dd>p99 ≤ 5 s; [4, 1000]</dd>
+              </dl>
+            </div>
+          </header>
+
+          <div class="project-grid">
+            <section class="project-section" aria-labelledby="what-heading">
+              <h2 id="what-heading">What it is</h2>
+              <p>
+                Jingle pairs workload prediction with a performance learner to scale replicas ahead of demand. This port
+                runs the controller on Raspberry Pi 4 boards and discovers K3s workers at runtime.
+              </p>
+            </section>
+
+            <section class="project-section" aria-labelledby="challenges-heading">
+              <h2 id="challenges-heading">Challenges</h2>
+              <ul class="challenge-list">
+                <li><strong>ARM64 port.</strong> The research stack pinned Python 3.7 and an obsolete NumPy build.</li>
+                <li><strong>Real capacity.</strong> Scaling uses Ready-node allocatable capacity and ready replicas, not totals.</li>
+                <li><strong>Changing topology.</strong> Workers join or disappear mid-experiment without controller restarts.</li>
+                <li><strong>Comparable results.</strong> SLOs, sampling periods, workloads, and baselines must match the paper.</li>
+              </ul>
+            </section>
+
+            <section class="project-section" aria-labelledby="goals-heading">
+              <h2 id="goals-heading">Goals</h2>
+              <ol class="goal-list">
+                <li>Scale from one to five or more Pis without code changes.</li>
+                <li>Add one-command, validated worker enrollment.</li>
+                <li>Support a three-server HA control plane.</li>
+                <li>Persist learner state and run results.</li>
+              </ol>
+            </section>
+          </div>
+
+          <nav class="project-pager" aria-label="Project navigation">
+            <a href="./bootstrap-gpt.html">← Bootstrap GPT</a>
+            <a href="./sentinel.html">Next: Sentinel →</a>
+          </nav>
+        </article>
+      </main>
+    </div>
+
+    <script src="../script.js"></script>
+  </body>
+</html>
